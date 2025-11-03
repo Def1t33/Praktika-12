@@ -1,1 +1,83 @@
+namespace Praktika
+{
+    class Calculator
+    {
+        public static double Plus(double a, double b) => a + b;
+        public static double Diff(double a, double b) => a - b;
+        public static double Mult(double a, double b) => a * b;
+        public static double Div(double a, double b)
+        {
+            if (b == 0)
+            {
+                Console.WriteLine("Ошибка: деление на ноль!");
+                return 0;
+            }
+            return a / b;
+        }
+    }
+    class ProgramConfig
+    {
+        private const string version = "1.0";
+        private const string nameDeveloper = "Zaharov Maxim";
+        public static void Info() { Console.WriteLine($"Версия - {version}; разработчик - {nameDeveloper}"); }
+    }
+    class ObjectCounter
+    {
+        private static int counter = 0;
+        public ObjectCounter()
+        {
+            counter++;
+        }
+        public static void CountOfObjects() { Console.WriteLine($"Текущее количетсво объектов класса ObjectCounter: {counter}"); }
+    }
+    class Book
+    {
+        private readonly string ISBN;
+        public string Title { get; set; }
+        public string Author { get; set; }
+        public Book(string title, string author, string isbn)
+        {
+            ISBN = isbn;
+            Title = title;
+            Author = author;
+        }
+        public void Info() { Console.WriteLine($"ISBN - {ISBN}; Название - {Title}; Автор - {Author}"); }
+    }
+    class Settings
+    {
+        private static readonly string filePath;
+        static Settings()
+        {
+            filePath = Assembly.GetExecutingAssembly().Location;
+        }
+        public static void Info() { Console.WriteLine($"Путь к файлу - {filePath}"); }
+    }
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine($"12 + 2 = {Calculator.Plus(12, 2)}");
+            Console.WriteLine($"12 - 2 = {Calculator.Diff(12, 2)}");
+            Console.WriteLine($"12 * 2 = {Calculator.Mult(12, 2)}");
+            Console.WriteLine($"12 / 2 = {Calculator.Div(12, 2)}");
+            Console.WriteLine($"12 / 0 = {Calculator.Div(12, 0)}");
+            Console.WriteLine();
 
+            ProgramConfig.Info();
+            Console.WriteLine();
+
+            ObjectCounter a = new ObjectCounter();
+            ObjectCounter.CountOfObjects();
+            ObjectCounter b = new ObjectCounter();
+            ObjectCounter.CountOfObjects();
+            Console.WriteLine();
+
+            Book book = new Book("Мастер и Маргарита", "Михал Булгаков", "123-456-123-789");
+            book.Info();
+            // book.ISBN - невозможно обратиться к переменной или изменить её, т.к. переменная private и readonly
+            Console.WriteLine();
+
+            Settings.Info();
+        }
+    }
+}
